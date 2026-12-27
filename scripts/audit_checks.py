@@ -25,15 +25,15 @@ def generate_synthetic_ledger(n_rows=300, seed=42):
 
     # Plant realistic anomalies for demonstration
     # 1. Exact duplicates
-    df.loc[10, ["vendor_name", "invoice_no", "amount"]] = ["Vendor_A", "INV-9991", 4950.00]
-    df.loc[11, ["vendor_name", "invoice_no", "amount"]] = ["Vendor_A", "INV-9991", 4950.00]
-    # 2. Split payments just below $5,000 approval threshold on same day
-    df.loc[20, ["vendor_name", "posting_date", "amount"]] = ["Vendor_B", pd.Timestamp("2026-10-12"), 4990.00]
-    df.loc[21, ["vendor_name", "posting_date", "amount"]] = ["Vendor_B", pd.Timestamp("2026-10-12"), 4980.00]
+    df.loc[10, ["vendor_name", "invoice_no", "posting_date", "amount"]] = ["Vendor_A", "INV-9991", pd.Timestamp("2026-09-08"), 4950.00]
+    df.loc[11, ["vendor_name", "invoice_no", "posting_date", "amount"]] = ["Vendor_A", "INV-9991", pd.Timestamp("2026-09-08"), 4950.00]
+    # 2. Split payments just below the approval threshold on the same day
+    df.loc[20, ["vendor_name", "posting_date", "amount"]] = ["Vendor_B", pd.Timestamp("2026-09-12"), 4990.00]
+    df.loc[21, ["vendor_name", "posting_date", "amount"]] = ["Vendor_B", pd.Timestamp("2026-09-12"), 4980.00]
     # 3. Weekend manual posting
-    df.loc[30, ["vendor_name", "posting_date", "amount"]] = ["Vendor_C", pd.Timestamp("2026-11-15"), 8200.00]
+    df.loc[30, ["vendor_name", "posting_date", "amount"]] = ["Vendor_C", pd.Timestamp("2026-09-13"), 8200.00]
     # 4. Round-sum high-value payment
-    df.loc[40, ["vendor_name", "posting_date", "amount"]] = ["Vendor_D", pd.Timestamp("2026-12-03"), 10000.00]
+    df.loc[40, ["vendor_name", "posting_date", "amount"]] = ["Vendor_D", pd.Timestamp("2026-09-03"), 10000.00]
 
     df.to_csv(DATA_DIR / "synthetic_vendor_ledger.csv", index=False)
     return df

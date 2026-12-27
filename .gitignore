@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+logs/
+state/
+__pycache__/
+*.py[cod]
+mailing_list.txt
+*.xlsx
+!sample_output/
+sample_output/*.xlsx
+!sample_output/*_SAMPLE.xlsx
