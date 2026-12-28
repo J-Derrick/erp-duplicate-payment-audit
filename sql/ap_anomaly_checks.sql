@@ -1,4 +1,4 @@
--- Automated Accounts Payable Anomaly Detection Queries (Standard SQL / PostgreSQL)
+﻿-- Automated Accounts Payable Anomaly Detection Queries (Standard SQL / PostgreSQL)
 -- 100% synthetic schema: synthetic_vendor_ledger
 
 -- 1. Exact Duplicate Invoices
